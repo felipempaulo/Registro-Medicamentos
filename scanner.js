@@ -1,25 +1,27 @@
 let stream = null;
-let rodando = false;
+let sessao = 0;
 
 function pararScan() {
-  rodando = false;
+  sessao++;
   if (stream) stream.getTracks().forEach((t) => t.stop());
   stream = null;
+  const v = document.querySelector("#video");
+  if (v) v.srcObject = null;
 }
 
-// Abre a câmera e lê os códigos da caixa. Caixas têm dois: o de barras (só o GTIN)
-// e o quadrado DataMatrix (GTIN + validade + lote). Se achar só o de barras, continua
-// procurando o quadrado por alguns segundos antes de desistir.
 async function iniciarScan(video, aoLer, aoStatus, aoErro) {
-  stream = await navigator.mediaDevices.getUserMedia({
+  pararScan();
+  const minha = ++sessao;
+  const cam = await navigator.mediaDevices.getUserMedia({
     video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 } },
     audio: false,
   });
-  video.srcObject = stream;
+  if (minha !== sessao) { cam.getTracks().forEach((t) => t.stop()); return; }
+  stream = cam;
+  video.srcObject = cam;
   await video.play();
-  rodando = true;
+  if (minha !== sessao) return;
 
-  // Só usa o leitor nativo se ele ler os DOIS formatos; senão usa o zxing (WebAssembly)
   let nativo = null;
   if ("BarcodeDetector" in window) {
     const suportados = await BarcodeDetector.getSupportedFormats();
@@ -28,6 +30,7 @@ async function iniciarScan(video, aoLer, aoStatus, aoErro) {
     }
   }
   const zx = nativo ? null : await import("https://cdn.jsdelivr.net/npm/zxing-wasm@2/+esm");
+  if (minha !== sessao) return;
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
@@ -42,7 +45,7 @@ async function iniciarScan(video, aoLer, aoStatus, aoErro) {
   };
 
   const ciclo = async () => {
-    if (!rodando) return;
+    if (minha !== sessao) return;
     let lidos = [];
     try {
       if (nativo) {
@@ -62,6 +65,7 @@ async function iniciarScan(video, aoLer, aoStatus, aoErro) {
       if (++falhas >= 10) { pararScan(); return aoErro(e); }
     }
 
+    if (minha !== sessao) return;
     lidos.forEach((l) => { achados[/data.?matrix/i.test(l.formato) ? "dm" : "ean"] = l.texto; });
 
     if (achados.dm) return terminar();
@@ -75,10 +79,17 @@ async function iniciarScan(video, aoLer, aoStatus, aoErro) {
   ciclo();
 }
 
-// EAN-13 simples ou GS1 DataMatrix: (01) GTIN, (17) validade, (10) lote
 function interpretarCodigo(bruto) {
   if (/^\d{13}$/.test(bruto)) return { gtin: "0" + bruto };
   const r = {};
+  if (/^\(\d{2,4}\)/.test(bruto)) { // alguns leitores devolvem "(01)...(17)..."
+    for (const [, ai, v] of bruto.matchAll(/\((\d{2,4})\)([^(]*)/g)) {
+      if (ai === "01") r.gtin = v;
+      if (ai === "10") r.lote = v;
+      if (ai === "17") return Object.assign(r, interpretarCodigo("17" + v), { gtin: r.gtin, lote: r.lote });
+    }
+    return r;
+  }
   let s = bruto.replace(/^\]d2/, "");
   while (s.length) {
     const ai = s.slice(0, 2);

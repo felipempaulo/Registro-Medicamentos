@@ -40,12 +40,20 @@
       </form>
     </section>
 
+    <section>
+      <h2>Lista de medicamentos (CMED)</h2>
+      <p id="info-catalogo"></p>
+      <label>Importar planilha da Anvisa (.xlsx)
+        <input type="file" id="arq-cmed" accept=".xlsx,.xls,.csv">
+      </label>
+    </section>
+
     <button id="btn-notificar" class="secundario">Ativar lembretes</button>
   </main>
 
   <dialog id="dlg-scan">
     <video id="video" playsinline muted></video>
-    <p>Aponte para o código da caixa e afaste um pouco o celular.</p>
+    <p id="dica">Aponte para o código da caixa e afaste um pouco o celular.</p>
     <button type="button" id="btn-cancelar" class="secundario">Cancelar</button>
   </dialog>
 
@@ -53,6 +61,7 @@
   <script src="db.js"></script>
   <script src="nativos.js"></script>
   <script src="scanner.js"></script>
+  <script src="catalogo.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

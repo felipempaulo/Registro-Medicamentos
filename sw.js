@@ -1,4 +1,4 @@
-const CACHE_NAME = "remedios-v1";
+const CACHE_NAME = "remedios-v5";
 
 const SHELL = [
   "./",
@@ -8,6 +8,7 @@ const SHELL = [
   "./app.js",
   "./db.js",
   "./scanner.js",
+  "./catalogo.js",
   "./nativos.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
@@ -15,6 +16,7 @@ const SHELL = [
 ];
 
 self.addEventListener("install", (event) => {
+  self.skipWaiting();
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL)));
 });
 
@@ -26,7 +28,7 @@ self.addEventListener("activate", (event) => {
           .filter((nome) => nome !== CACHE_NAME)
           .map((nome) => caches.delete(nome)),
       );
-    }),
+    }).then(() => self.clients.claim()),
   );
 });
 
@@ -36,8 +38,10 @@ function cacheFirst(request) {
       return resposta;
     }
     return fetch(request).then((respostaRede) => {
-      const copia = respostaRede.clone();
-      caches.open(CACHE_NAME).then((cache) => cache.put(request, copia));
+      if (respostaRede.ok) { // nunca guarda 404/500 no cache
+        const copia = respostaRede.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(request, copia));
+      }
       return respostaRede;
     });
   });
