@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e6b5c">
+  <title>Adicionar · Meus Remédios</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Meus Remédios</h1>
+    <p id="status"></p>
+  </header>
+  <nav aria-label="Principal">
+      <a href="./index.html">Hoje</a>
+      <a href="./remedios.html">Remédios</a>
+      <a href="./adicionar.html" aria-current="page">Adicionar</a>
+      <a href="./historico.html">Histórico</a>
+      <a href="./configuracoes.html">Configurações</a>
+      <a href="./sobre.html">Sobre</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Adicionar remédio</h2>
+      <button type="button" id="btn-scan" class="principal">Escanear a caixa</button>
+      <form id="form-remedio">
+        <label>Nome <input name="nome" required></label>
+        <label>Dose <input name="dose" placeholder="1 comprimido"></label>
+        <label>Horários <input name="horarios" placeholder="08:00, 20:00" required></label>
+        <label>Validade <input name="validade" type="date"></label>
+        <label>Lote <input name="lote"></label>
+        <input name="gtin" type="hidden">
+        <button>Salvar remédio</button>
+        <p id="aviso" role="status"></p>
+      </form>
+    </section>
+
+    <dialog id="dlg-scan">
+      <video id="video" playsinline muted></video>
+      <p id="dica">Aponte para a caixa e afaste um pouco o celular.</p>
+      <button type="button" id="btn-cancelar" class="secundario">Cancelar</button>
+    </dialog>
+  </main>
+
+  <footer>Programação para Dispositivos Móveis 2</footer>
+  <script src="db.js"></script>
+  <script src="nativos.js"></script>
+  <script src="scanner.js"></script>
+  <script src="comum.js"></script>
+  <script src="adicionar.js"></script>
+</body>
+</html>

@@ -1,4 +1,3 @@
-// Importa a planilha de preços CMED (Anvisa) para o IndexedDB: GTIN -> nome do remédio.
 const infoCatalogo = document.querySelector("#info-catalogo");
 
 function carregarLeitorPlanilha() {
@@ -16,7 +15,6 @@ function titulo(texto) {
   return String(texto).toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
 }
 
-// Procura, em todas as abas, a linha de cabeçalho que contém "EAN 1"
 function extrairRegistros(wb) {
   for (const nomeAba of wb.SheetNames) {
     const linhas = XLSX.utils.sheet_to_json(wb.Sheets[nomeAba], { header: 1, raw: true, defval: "" });

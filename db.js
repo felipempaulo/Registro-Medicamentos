@@ -12,10 +12,10 @@ function abrirBanco() {
     if (evento.oldVersion < 1) {
       db.createObjectStore("remedios", { keyPath: "id" });
       db.createObjectStore("historico", { keyPath: "id", autoIncrement: true });
-      db.createObjectStore("gtins", { keyPath: "gtin" }); // GTIN -> nome já conhecido
+      db.createObjectStore("gtins", { keyPath: "gtin" });
     }
     if (evento.oldVersion < 2) {
-      db.createObjectStore("catalogo", { keyPath: "gtin" }); // lista importada da CMED
+      db.createObjectStore("catalogo", { keyPath: "gtin" });
     }
   };
   return promessa(pedido);
@@ -39,7 +39,6 @@ function excluir(nome, id) {
 function contar(nome) {
   return store(nome, "readonly").then((s) => promessa(s.count()));
 }
-// grava milhares de registros em uma única transação (rápido)
 function salvarVarios(nome, lista) {
   return abrirBanco().then((db) => new Promise((resolve, reject) => {
     const tx = db.transaction(nome, "readwrite");
@@ -48,4 +47,7 @@ function salvarVarios(nome, lista) {
     tx.oncomplete = () => resolve(lista.length);
     tx.onerror = () => reject(tx.error);
   }));
+}
+function limpar(nome) {
+  return store(nome, "readwrite").then((s) => promessa(s.clear()));
 }

@@ -180,3 +180,49 @@ footer {
     font-size: .85rem;
     color: #4b635d;
 }
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 16px;
+    background: #fff;
+    border-bottom: 1px solid #d5e2de;
+}
+
+nav a {
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--escuro);
+    text-decoration: none;
+    font-size: .95rem;
+}
+
+nav a:hover {
+    background: #e2ebe8;
+}
+
+nav a[aria-current="page"] {
+    background: var(--verde);
+    color: #fff;
+    font-weight: 600;
+}
+
+nav a:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+h3 {
+    margin: 16px 0 8px;
+    font-size: 1rem;
+    color: #4b635d;
+}
+
+.perigo {
+    background: var(--alerta);
+}
+
+a {
+    color: var(--verde);
+}

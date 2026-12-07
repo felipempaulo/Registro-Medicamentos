@@ -1,15 +1,25 @@
-const CACHE_NAME = "remedios-v5";
+const CACHE_NAME = "remedios-v6";
 
 const SHELL = [
   "./",
   "./index.html",
+  "./remedios.html",
+  "./adicionar.html",
+  "./historico.html",
+  "./configuracoes.html",
+  "./sobre.html",
   "./offline.html",
   "./style.css",
-  "./app.js",
   "./db.js",
+  "./nativos.js",
+  "./comum.js",
   "./scanner.js",
   "./catalogo.js",
-  "./nativos.js",
+  "./hoje.js",
+  "./remedios.js",
+  "./adicionar.js",
+  "./historico.js",
+  "./configuracoes.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -38,7 +48,7 @@ function cacheFirst(request) {
       return resposta;
     }
     return fetch(request).then((respostaRede) => {
-      if (respostaRede.ok) { // nunca guarda 404/500 no cache
+      if (respostaRede.ok) {
         const copia = respostaRede.clone();
         caches.open(CACHE_NAME).then((cache) => cache.put(request, copia));
       }

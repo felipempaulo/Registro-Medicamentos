@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e6b5c">
+  <title>Sobre · Meus Remédios</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Meus Remédios</h1>
+    <p id="status"></p>
+  </header>
+  <nav aria-label="Principal">
+      <a href="./index.html">Hoje</a>
+      <a href="./remedios.html">Remédios</a>
+      <a href="./adicionar.html">Adicionar</a>
+      <a href="./historico.html">Histórico</a>
+      <a href="./configuracoes.html">Configurações</a>
+      <a href="./sobre.html" aria-current="page">Sobre</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Sobre o app</h2>
+      <p>O <strong>Meus Remédios</strong> ajuda a organizar os horários dos medicamentos, registrar o que já foi tomado e acompanhar a validade de cada caixa.</p>
+      <p>Para cadastrar, basta escanear o código da caixa com a câmera: o app lê o código de barras e, quando existe, o código quadrado (DataMatrix) com validade e lote.</p>
+    </section>
+
+    <section>
+      <h2>Seus dados e a câmera</h2>
+      <p>Todas as informações ficam <strong>somente neste aparelho</strong>, no armazenamento do navegador. Nada é enviado para servidores.</p>
+      <p>A câmera só é ligada quando você toca em “Escanear a caixa” e é desligada ao fechar a janela. As imagens não são gravadas: o app apenas lê o código.</p>
+      <p>Em Configurações você pode apagar tudo a qualquer momento.</p>
+    </section>
+
+    <section>
+      <h2>Limites e cuidados</h2>
+      <p>Os lembretes só tocam com o app aberto. Não dependa deles como único aviso.</p>
+      <p>Este app não substitui a orientação de médicos ou farmacêuticos. Confira sempre nome, dose e validade na caixa.</p>
+    </section>
+
+    <section>
+      <h2>Projeto</h2>
+      <p>Trabalho da disciplina Programação para Dispositivos Móveis 2. Funciona offline e pode ser instalado na tela inicial.</p>
+    </section>
+  </main>
+
+  <footer>Programação para Dispositivos Móveis 2</footer>
+  <script src="db.js"></script>
+  <script src="nativos.js"></script>
+  <script src="comum.js"></script>
+</body>
+</html>

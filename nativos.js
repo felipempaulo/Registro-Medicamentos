@@ -1,5 +1,6 @@
 function aviso(texto) {
-  document.querySelector("#aviso").textContent = texto;
+  const el = document.querySelector("#aviso");
+  if (el) el.textContent = texto;
 }
 
 function pedirPermissao() {

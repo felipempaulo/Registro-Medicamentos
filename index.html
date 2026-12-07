@@ -4,64 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0e6b5c">
-  <title>Meus Remédios</title>
+  <title>Hoje · Meus Remédios</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <header class="topo">
     <h1>Meus Remédios</h1>
-    <span id="status"></span>
+    <p id="status"></p>
   </header>
+  <nav aria-label="Principal">
+      <a href="./index.html" aria-current="page">Hoje</a>
+      <a href="./remedios.html">Remédios</a>
+      <a href="./adicionar.html">Adicionar</a>
+      <a href="./historico.html">Histórico</a>
+      <a href="./configuracoes.html">Configurações</a>
+      <a href="./sobre.html">Sobre</a>
+  </nav>
 
   <main>
     <section>
-      <h2>Hoje</h2>
+      <h2>Doses de hoje</h2>
+      <p id="resumo"></p>
       <div id="hoje"></div>
     </section>
-
-    <section>
-      <h2>Meus remédios</h2>
-      <div id="lista"></div>
-    </section>
-
-    <section>
-      <h2>Adicionar remédio</h2>
-      <button type="button" id="btn-scan" class="principal">Escanear a caixa</button>
-      <form id="form-remedio">
-        <label>Nome <input name="nome" required></label>
-        <label>Dose <input name="dose" placeholder="1 comprimido"></label>
-        <label>Horários <input name="horarios" placeholder="08:00, 20:00" required></label>
-        <label>Validade <input name="validade" type="date"></label>
-        <label>Lote <input name="lote"></label>
-        <input name="gtin" type="hidden">
-        <button>Salvar remédio</button>
-        <span id="aviso" role="status"></span>
-      </form>
-    </section>
-
-    <section>
-      <h2>Lista de medicamentos (CMED)</h2>
-      <p id="info-catalogo"></p>
-      <label>Importar planilha da Anvisa (.xlsx)
-        <input type="file" id="arq-cmed" accept=".xlsx,.xls,.csv">
-      </label>
-    </section>
-
-    <button id="btn-notificar" class="secundario">Ativar lembretes</button>
   </main>
-
-  <dialog id="dlg-scan">
-    <video id="video" playsinline muted></video>
-    <p id="dica">Aponte para o código da caixa e afaste um pouco o celular.</p>
-    <button type="button" id="btn-cancelar" class="secundario">Cancelar</button>
-  </dialog>
 
   <footer>Programação para Dispositivos Móveis 2</footer>
   <script src="db.js"></script>
   <script src="nativos.js"></script>
-  <script src="scanner.js"></script>
-  <script src="catalogo.js"></script>
-  <script src="app.js"></script>
+  <script src="comum.js"></script>
+  <script src="hoje.js"></script>
 </body>
 </html>

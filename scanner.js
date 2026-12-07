@@ -82,7 +82,7 @@ async function iniciarScan(video, aoLer, aoStatus, aoErro) {
 function interpretarCodigo(bruto) {
   if (/^\d{13}$/.test(bruto)) return { gtin: "0" + bruto };
   const r = {};
-  if (/^\(\d{2,4}\)/.test(bruto)) { // alguns leitores devolvem "(01)...(17)..."
+  if (/^\(\d{2,4}\)/.test(bruto)) {
     for (const [, ai, v] of bruto.matchAll(/\((\d{2,4})\)([^(]*)/g)) {
       if (ai === "01") r.gtin = v;
       if (ai === "10") r.lote = v;
@@ -97,7 +97,7 @@ function interpretarCodigo(bruto) {
     else if (ai === "17") {
       const aa = 2000 + +s.slice(2, 4), mm = +s.slice(4, 6);
       let dd = +s.slice(6, 8);
-      if (dd === 0) dd = new Date(aa, mm, 0).getDate(); // dia 00 = fim do mês
+      if (dd === 0) dd = new Date(aa, mm, 0).getDate();
       r.validade = `${aa}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`;
       s = s.slice(8);
     } else if (ai === "10" || ai === "21") {
