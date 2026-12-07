@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0e6b5c">
+  <title>Remédios - Meus Remédios</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Meus Remédios</h1>
+    <p id="status"></p>
+  </header>
+  <nav aria-label="Principal">
+      <a href="./index.html">Hoje</a>
+      <a href="./remedios.html" aria-current="page">Remédios</a>
+      <a href="./adicionar.html">Adicionar</a>
+      <a href="./historico.html">Histórico</a>
+      <a href="./configuracoes.html">Configurações</a>
+      <a href="./sobre.html">Sobre</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Meus remédios</h2>
+      <label>Buscar <input id="busca" type="search" placeholder="Nome do remédio"></label>
+      <div id="lista"></div>
+    </section>
+  </main>
+
+  <footer>Programação para Dispositivos Móveis 2</footer>
+  <script src="db.js"></script>
+  <script src="nativos.js"></script>
+  <script src="comum.js"></script>
+  <script src="remedios.js"></script>
+</body>
+</html>
